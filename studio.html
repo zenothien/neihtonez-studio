@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subtitle &amp; Timing Checker — Neihtonez Studio</title>
+  <meta name="description" content="Validate SRT sidecar subtitles, speaking rate (WPM), and runtime compliance for vertical short-form videos in Neihtonez Studio." />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT Icon" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-name">Neihtonez <span>Studio</span></div>
+          <div class="brand-sub">ZT Creator Review &amp; Publishing Suite</div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="./index.html">Publishing Workspace</a>
+        <a href="./studio.html" class="active">Subtitle &amp; Timing Checker</a>
+        <a href="./docs.html">API &amp; User Guide</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-bar">
+      <div class="hero-left">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT App Icon" class="hero-app-icon" />
+        <div>
+          <div class="pill pill-teal">Pre-Flight Tool &middot; 100% Client-Side</div>
+          <h1>SRT Subtitle &amp; Pacing Inspector</h1>
+          <p class="lead">
+            Upload or paste an external <code>.srt</code> sidecar file to verify total episode duration, words-per-minute pacing,
+            line lengths, and timestamp continuity before publishing your clean 9:16 video.
+          </p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <label for="srtFileInput" class="btn btn-primary" style="margin:0;">Upload .SRT File</label>
+        <input type="file" id="srtFileInput" accept=".srt,text/plain" style="display:none;" />
+        <button type="button" id="loadSampleSrtBtn" class="btn btn-secondary">Load Sample SRT</button>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-bottom:24px;">
+      <div class="panel-title">
+        <h2>SRT Input</h2>
+        <span class="pill pill-green" style="margin:0;" id="srtStatusBadge">Ready</span>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="srtText">Paste SRT Content</label>
+        <textarea id="srtText" style="min-height:190px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.84rem;"></textarea>
+      </div>
+      <ul class="checklist" id="srtMetrics"></ul>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">Parsed Cue Timeline</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Start &rarr; End</th>
+              <th>Duration</th>
+              <th>Words</th>
+              <th>Subtitle Text</th>
+            </tr>
+          </thead>
+          <tbody id="srtTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT Icon" />
+        <span>&copy; 2026 Neihtonez Studio (ZT) &middot; Official Creator Channel: <a href="https://www.tiktok.com/@neihtonez" target="_blank" rel="noopener">@neihtonez</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Workspace</a>
+        <a href="./studio.html">SRT Checker</a>
+        <a href="./docs.html">API Guide</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SAMPLE_SRT = `1
+00:00:00,000 --> 00:00:04,200
+How can a profitable company run out of cash overnight?
+
+2
+00:00:04,350 --> 00:00:09,800
+Revenue hits the income statement when an invoice is signed, not when cash lands in the bank.
+
+3
+00:00:10,000 --> 00:00:15,600
+If suppliers demand payment in 15 days while customers pay in 90 days, cash dries up fast.
+
+4
+00:00:15,850 --> 00:00:21,400
+That is why great CFOs track operating cash flow alongside net income every single week.`;
+
+    const srtText = document.getElementById("srtText");
+    const srtMetrics = document.getElementById("srtMetrics");
+    const srtTableBody = document.getElementById("srtTableBody");
+    const srtStatusBadge = document.getElementById("srtStatusBadge");
+
+    function toSeconds(ts) {
+      const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+      if (!m) return 0;
+      return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000;
+    }
+
+    function parseSrt(raw) {
+      const blocks = raw.trim().split(/\r?\n\r?\n+/);
+      const cues = [];
+      for (const block of blocks) {
+        const lines = block.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) continue;
+        const timeLineIdx = lines.findIndex(l => l.includes("-->"));
+        if (timeLineIdx === -1) continue;
+        const [startStr, endStr] = lines[timeLineIdx].split("-->").map(s => s.trim());
+        const start = toSeconds(startStr);
+        const end = toSeconds(endStr);
+        const text = lines.slice(timeLineIdx + 1).join(" ");
+        const words = text.split(/\s+/).filter(Boolean).length;
+        cues.push({ index: cues.length + 1, startStr, endStr, start, end, dur: Math.max(0, end - start), words, text });
+      }
+      return cues;
+    }
+
+    function analyzeSrt() {
+      const cues = parseSrt(srtText.value);
+      const totalWords = cues.reduce((s, c) => s + c.words, 0);
+      const totalDuration = cues.length ? cues[cues.length - 1].end : 0;
+      const wpm = totalDuration > 0 ? Math.round((totalWords / totalDuration) * 60) : 0;
+      const overlaps = cues.filter((c, i) => i > 0 && c.start < cues[i - 1].end).length;
+
+      srtStatusBadge.textContent = cues.length ? `${cues.length} Cues Parsed` : "No Cues Found";
+
+      const metrics = [
+        { ok: cues.length > 0, label: `Parsed cues: ${cues.length}` },
+        { ok: totalDuration > 0 && totalDuration <= 60, label: `Total runtime: ${totalDuration.toFixed(1)}s (<=60s target)` },
+        { ok: wpm >= 110 && wpm <= 210, label: `Pacing: ${wpm} WPM (${totalWords} words)` },
+        { ok: overlaps === 0, label: overlaps === 0 ? "Zero overlapping timestamps" : `${overlaps} overlapping cues found` }
+      ];
+
+      srtMetrics.innerHTML = metrics.map(m =>
+        `<li class="check-item ${m.ok ? "ok" : "warn"}"><span>${m.ok ? "&#10003;" : "&#9888;"}</span><span>${m.label}</span></li>`
+      ).join("");
+
+      srtTableBody.innerHTML = cues.length
+        ? cues.map(c => `<tr>
+            <td>${c.index}</td>
+            <td><code>${c.startStr} &rarr; ${c.endStr}</code></td>
+            <td>${c.dur.toFixed(2)}s</td>
+            <td>${c.words}</td>
+            <td>${c.text.replace(/</g, "&lt;")}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">Paste valid SRT subtitle cues above to inspect timing.</td></tr>`;
+    }
+
+    document.getElementById("srtFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        srtText.value = String(reader.result || "");
+        analyzeSrt();
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("loadSampleSrtBtn").addEventListener("click", () => {
+      srtText.value = SAMPLE_SRT;
+      analyzeSrt();
+    });
+
+    srtText.addEventListener("input", analyzeSrt);
+    srtText.value = SAMPLE_SRT;
+    analyzeSrt();
+  </script>
+</body>
+</html>

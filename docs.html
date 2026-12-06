@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API &amp; User Guide — Neihtonez Studio</title>
+  <meta name="description" content="Complete setup, TikTok Login Kit PKCE, Content Posting API integration guide, and release notes for Neihtonez Studio." />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT Icon" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-name">Neihtonez <span>Studio</span></div>
+          <div class="brand-sub">ZT Creator Review &amp; Publishing Suite</div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="./index.html">Publishing Workspace</a>
+        <a href="./studio.html">Subtitle &amp; Timing Checker</a>
+        <a href="./docs.html" class="active">API &amp; User Guide</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-narrow prose">
+    <div class="pill pill-accent">Documentation &middot; v1.2.0</div>
+    <h1>Neihtonez Studio User &amp; TikTok API Guide</h1>
+    <p class="meta">Last Updated: December 6, 2026 &middot; Maintainer: Neihtonez Studio (ZT)</p>
+
+    <h2>1. Architecture Overview</h2>
+    <p>
+      Neihtonez Studio combines this browser-based pre-flight suite (safe-zone simulator, payload validator, and SRT
+      subtitle pacing checker) with a local Desktop Companion for authenticated TikTok publishing. Creators review
+      every video frame, caption, and disclosure toggle manually before any upload request is sent to TikTok.
+    </p>
+
+    <h2>2. TikTok Login Kit Authentication (OAuth 2.0 + PKCE)</h2>
+    <ul>
+      <li><strong>Scope requested:</strong> <code>user.info.basic</code></li>
+      <li><strong>Redirect URI:</strong> <code>http://127.0.0.1:8765/callback/</code> (local desktop loopback listener)</li>
+      <li><strong>Security:</strong> Uses S256 PKCE code challenge and random anti-CSRF <code>state</code> parameter. Tokens remain stored locally on the creator's workstation and are never transmitted to third-party servers.</li>
+    </ul>
+
+    <h2>3. Content Posting API Workflow</h2>
+    <ol>
+      <li><strong>Query Creator Capabilities:</strong> Calls <code>POST /v2/post/publish/creator_info/query/</code> to fetch the creator's display nickname, allowed <code>privacy_level_options</code>, interaction limits, and maximum video duration.</li>
+      <li><strong>Manual Creator Configuration:</strong> Privacy level starts unselected by default, and Comment/Duet/Stitch toggles default to disabled until explicitly toggled by the creator.</li>
+      <li><strong>Disclosure &amp; Music Consent:</strong> Supports optional Commercial Content disclosures (<code>brand_organic_toggle</code> / <code>brand_content_toggle</code>), AI-Generated Content labeling (<code>is_aigc</code>), and explicit TikTok Music Usage confirmation.</li>
+      <li><strong>Chunked Upload &amp; Status Polling:</strong> Initializes upload via <code>video.publish</code> (Direct Post) or <code>video.upload</code> (Inbox Draft), uploads MP4 bytes with <code>FILE_UPLOAD</code>, and polls <code>/v2/post/publish/status/fetch/</code> until <code>PUBLISH_COMPLETE</code>.</li>
+    </ol>
+
+    <h2>4. Release Notes</h2>
+    <ul>
+      <li><strong>v1.2.0 (December 2026):</strong> Unified ZT Studio branding &amp; favicon across web and desktop; launched interactive browser-based 9:16 Safe-Zone Simulator, JSON payload exporter, and SRT Subtitle &amp; Timing Checker.</li>
+      <li><strong>v1.1.0 (November 2026):</strong> Added full Content Posting API UX compliance controls (unselected default privacy level, off-by-default interaction toggles, music confirmation banner, and status polling).</li>
+    </ul>
+
+    <h2>5. Support &amp; Contact</h2>
+    <p>
+      For technical support, bug reports, or API compliance inquiries, contact the Neihtonez Studio team via
+      <a href="https://www.tiktok.com/@neihtonez" target="_blank" rel="noopener">https://www.tiktok.com/@neihtonez</a>
+      or <a href="https://github.com/zenothien/neihtonez-studio" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT Icon" />
+        <span>&copy; 2026 Neihtonez Studio (ZT) &middot; Official Creator Channel: <a href="https://www.tiktok.com/@neihtonez" target="_blank" rel="noopener">@neihtonez</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Workspace</a>
+        <a href="./studio.html">SRT Checker</a>
+        <a href="./docs.html">API Guide</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

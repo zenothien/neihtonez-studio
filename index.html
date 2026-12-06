@@ -3,146 +3,494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neihtonez Studio — Creator Video Review &amp; Publishing Tool</title>
-  <style>
-    :root {
-      --bg: #0f1117;
-      --card: #171b26;
-      --border: #262c3d;
-      --text: #eef1f7;
-      --muted: #9aa4b8;
-      --accent: #fe2c55;
-      --accent-soft: rgba(254, 44, 85, 0.14);
-      --teal: #25f4ee;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
-    }
-    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
-    }
-    nav a:hover { color: var(--text); }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: #ff6b86;
-      border: 1px solid rgba(254, 44, 85, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin-bottom: 36px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-bottom: 40px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-    .card h2 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 32px;
-    }
-    .section h2 { font-size: 1.15rem; margin-bottom: 12px; }
-    .section ul { padding-left: 20px; color: var(--muted); }
-    .section li { margin-bottom: 8px; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--text); text-decoration: none; margin-right: 16px; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+  <title>Neihtonez Studio — Creator Video Review, Safe-Zone &amp; TikTok Publishing Workspace</title>
+  <meta name="description" content="Neihtonez Studio is a creator video review and publishing workspace for inspecting 9:16 vertical videos, validating safe zones, disclosures, and publishing via the official TikTok Content Posting API." />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <meta property="og:title" content="Neihtonez Studio — Creator Video Review &amp; Publishing Workspace" />
+  <meta property="og:description" content="Inspect 9:16 vertical videos, validate safe zones and disclosures, and publish via the official TikTok Content Posting API." />
+  <meta property="og:image" content="https://zenothien.github.io/neihtonez-studio/assets/app-icon.png?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">Neihtonez <span>Studio</span></div>
-      <nav>
-        <a href="./index.html">Overview</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT Icon" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-name">Neihtonez <span>Studio</span></div>
+          <div class="brand-sub">ZT Creator Review &amp; Publishing Suite</div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="./index.html" class="active">Publishing Workspace</a>
+        <a href="./studio.html">Subtitle &amp; Timing Checker</a>
+        <a href="./docs.html">API &amp; User Guide</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./privacy.html">Privacy Policy</a>
       </nav>
-    </header>
-
-    <div class="badge">Desktop Creator Companion</div>
-    <h1>Review, verify, and publish vertical short-form videos to TikTok.</h1>
-    <p class="lead">
-      Neihtonez Studio is a desktop workflow tool built for creators to inspect rendered 9:16 animated
-      stories, verify platform compliance and AI disclosure labels, and publish approved videos directly
-      through the official TikTok Content Posting API.
-    </p>
-
-    <div class="grid">
-      <div class="card">
-        <h2>1. Official TikTok Login Kit</h2>
-        <p>Authenticates securely via OAuth 2.0 with PKCE so creators authorize posting only for their own account.</p>
-      </div>
-      <div class="card">
-        <h2>2. Human Review &amp; Compliance</h2>
-        <p>Displays video metadata, captions, hashtags, and privacy controls so creators approve every post before upload.</p>
-      </div>
-      <div class="card">
-        <h2>3. Direct Post &amp; Inbox Drafts</h2>
-        <p>Supports both Direct Post (<code>video.publish</code>) and TikTok Inbox Drafts (<code>video.upload</code>) without watermarks.</p>
-      </div>
     </div>
+  </header>
 
-    <div class="section">
-      <h2>How It Works</h2>
-      <ul>
-        <li>Sign in with your TikTok account using Login Kit (<code>user.info.basic</code>).</li>
-        <li>Inspect your rendered MP4, clean caption, and creator posting options fetched from <code>creator_info/query</code>.</li>
-        <li>Select your desired privacy level, interaction permissions, and disclosure settings, then confirm upload.</li>
-      </ul>
-    </div>
+  <main class="container">
+    <section class="hero-bar">
+      <div class="hero-left">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT App Icon" class="hero-app-icon" />
+        <div>
+          <div class="pill pill-accent">ZT Creator Companion &middot; Web &amp; Desktop</div>
+          <h1>Creator Video Review &amp; TikTok Publishing Workspace</h1>
+          <p class="lead">
+            Inspect rendered 9:16 vertical videos against TikTok UI safe zones, configure captions, privacy levels,
+            and disclosure flags, and prepare verified <code>Content Posting API</code> payloads before uploading from
+            the Neihtonez Studio desktop companion.
+          </p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <label for="videoFileInput" class="btn btn-primary" style="margin:0;">Load Local MP4 Video</label>
+        <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime" style="display:none;" />
+        <a href="./studio.html" class="btn btn-secondary">Open SRT Checker</a>
+        <a href="./docs.html" class="btn btn-secondary">Read API Guide</a>
+      </div>
+    </section>
 
-    <footer>
-      <div>&copy; 2026 Neihtonez Studio &middot; Creator Channel: <a href="https://www.tiktok.com/@neihtonez" target="_blank" rel="noopener">@neihtonez</a></div>
-      <div>
+    <!-- Interactive Workspace (Directly usable without login) -->
+    <section class="studio-grid" aria-label="Interactive Publishing Workspace">
+      <!-- Left Column: 9:16 Safe-Zone Simulator -->
+      <div class="panel">
+        <div class="panel-title">
+          <h2>9:16 Safe-Zone Preview</h2>
+          <button type="button" id="toggleSafeZoneBtn" class="btn btn-secondary btn-sm">Hide Overlay</button>
+        </div>
+
+        <div class="phone-frame" id="phoneFrame">
+          <video id="previewVideo" class="phone-media" controls playsinline muted loop></video>
+          <div class="phone-placeholder" id="videoPlaceholder">
+            <img src="./assets/app-icon.png?v=2" alt="ZT Studio Preview" />
+            <strong id="placeholderTitle">Sample Episode Loaded</strong>
+            <p id="placeholderMeta">1080 &times; 1920 &middot; 9:16 Vertical &middot; 42s<br />Load any local MP4 above to inspect your own render in real time.</p>
+          </div>
+          <div class="safe-overlay" id="safeOverlay">
+            <div class="safe-top">TOP UI SAFE MARGIN (12%)</div>
+            <div class="safe-right">
+              <div class="safe-dot">ZT</div>
+              <div class="safe-dot">&hearts;</div>
+              <div class="safe-dot">&#128172;</div>
+              <div class="safe-dot">&#10150;</div>
+            </div>
+            <div class="safe-bottom">
+              <div class="preview-handle" id="previewHandle">@neihtonez</div>
+              <div class="preview-caption" id="previewCaptionText"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint" style="justify-content:center; text-align:center;">
+          <span id="videoSpecBadge">Preset: 1080&times;1920 &middot; 42.0s &middot; Clean 9:16</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Metadata, Disclosure & Compliance Builder -->
+      <div class="panel">
+        <div class="panel-title">
+          <h2>Pre-Flight Metadata &amp; Posting Configuration</h2>
+          <span class="pill pill-teal" style="margin:0;">Client-Side &middot; No Login Needed</span>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Load Sample Episode Presets">
+          <button type="button" class="preset-btn active" data-preset="finance">Preset 1: Profitable Yet Bankrupt</button>
+          <button type="button" class="preset-btn" data-preset="retail">Preset 2: Buy-1-Get-1 Pricing Trap</button>
+          <button type="button" class="preset-btn" data-preset="cma">Preset 3: GAAP vs IFRS Breakdown</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="creatorHandle">Creator Account Handle</label>
+            <input type="text" id="creatorHandle" value="@neihtonez" />
+          </div>
+          <div class="form-group">
+            <label for="postMode">Posting Method (TikTok API)</label>
+            <select id="postMode">
+              <option value="DIRECT_POST">Direct Post (video.publish)</option>
+              <option value="MEDIA_UPLOAD">Inbox Draft Upload (video.upload)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="privacyLevel">Privacy Level (Required Selection)</label>
+            <select id="privacyLevel">
+              <option value="">-- Select Privacy Level --</option>
+              <option value="PUBLIC_TO_EVERYONE">Public to Everyone</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
+              <option value="FOLLOWER_OF_CREATOR">Followers Only</option>
+              <option value="SELF_ONLY">Private (Only Me / Sandbox Review)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="captionInput">Video Caption &amp; Hashtags</label>
+          <textarea id="captionInput"></textarea>
+          <div class="hint">
+            <span id="hashtagSummary">Hashtags detected: 0</span>
+            <span id="charCount">0 / 2,200 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Interaction Permissions (Off by Default per TikTok UX Guidelines)</label>
+          <div class="toggle-grid">
+            <label class="toggle-card"><input type="checkbox" id="allowComment" /> Allow Comments</label>
+            <label class="toggle-card"><input type="checkbox" id="allowDuet" /> Allow Duet</label>
+            <label class="toggle-card"><input type="checkbox" id="allowStitch" /> Allow Stitch</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Disclosures &amp; Music Confirmation</label>
+          <div class="toggle-grid">
+            <label class="toggle-card"><input type="checkbox" id="isAigc" /> AI-Generated Content Label</label>
+            <label class="toggle-card"><input type="checkbox" id="brandOrganic" /> Your Brand (Organic)</label>
+            <label class="toggle-card"><input type="checkbox" id="brandContent" /> Branded Content (Paid)</label>
+            <label class="toggle-card"><input type="checkbox" id="musicConfirm" /> Confirm TikTok Music Usage</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Real-Time Pre-Flight Compliance Checklist</label>
+          <ul class="checklist" id="complianceChecklist"></ul>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label style="margin:0;">Generated TikTok Content Posting API Request Preview</label>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="copyPayloadBtn" class="btn btn-secondary btn-sm">Copy JSON</button>
+              <button type="button" id="downloadPayloadBtn" class="btn btn-secondary btn-sm">Export JSON</button>
+            </div>
+          </div>
+          <pre class="code-box" id="payloadPreview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow & Capabilities -->
+    <section class="section-block">
+      <h2 class="section-heading">How Neihtonez Studio Works Across Web &amp; Desktop</h2>
+      <div class="card-grid">
+        <div class="feature-card">
+          <h3>1. Safe-Zone &amp; Media Inspection</h3>
+          <p>Verify 9:16 vertical aspect ratio (<code>1080&times;1920</code>), duration limits, clean visual framing, and SRT subtitle pacing directly in your browser before touching any publishing API.</p>
+        </div>
+        <div class="feature-card">
+          <h3>2. Official TikTok Login Kit (PKCE)</h3>
+          <p>The desktop companion authenticates creators via OAuth 2.0 with PKCE (<code>user.info.basic</code>), displaying the connected nickname, avatar, and live posting limits from <code>creator_info/query</code>.</p>
+        </div>
+        <div class="feature-card">
+          <h3>3. Human-in-the-Loop Publishing</h3>
+          <p>No silent or automated bulk uploads: creators manually choose privacy level, interaction permissions, and commercial/AI disclosures before initiating <code>FILE_UPLOAD</code> via <code>video.publish</code> or <code>video.upload</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Channel Production Standards Table -->
+    <section class="section-block">
+      <h2 class="section-heading">Supported Vertical Video Formats &amp; API Scopes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow Stage</th>
+              <th>Specification / Endpoint</th>
+              <th>Requirement</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Video Container &amp; Ratio</td>
+              <td>MP4 (H.264 + AAC), <code>1080&times;1920</code> (9:16)</td>
+              <td>Clean frame, &le; 60s target duration</td>
+              <td><span class="pill pill-green" style="margin:0;">Verified</span></td>
+            </tr>
+            <tr>
+              <td>Creator Authentication</td>
+              <td>Login Kit &middot; <code>user.info.basic</code></td>
+              <td>OAuth 2.0 + PKCE via local desktop callback</td>
+              <td><span class="pill pill-teal" style="margin:0;">Integrated</span></td>
+            </tr>
+            <tr>
+              <td>Creator Capability Query</td>
+              <td><code>/v2/post/publish/creator_info/query/</code></td>
+              <td>Loads allowed privacy levels &amp; max duration</td>
+              <td><span class="pill pill-teal" style="margin:0;">Integrated</span></td>
+            </tr>
+            <tr>
+              <td>Direct Post &amp; Inbox Draft</td>
+              <td><code>video.publish</code> &amp; <code>video.upload</code></td>
+              <td>Chunked <code>FILE_UPLOAD</code> + status polling</td>
+              <td><span class="pill pill-teal" style="margin:0;">Integrated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ & Support -->
+    <section class="section-block">
+      <h2 class="section-heading">Frequently Asked Questions &amp; Support</h2>
+      <div class="card-grid">
+        <div class="feature-card">
+          <h3>Do I need an account to use this website?</h3>
+          <p>No. The Publishing Workspace, 9:16 Safe-Zone Preview, and SRT Subtitle Checker run 100% locally in your browser without requiring sign-up or uploading your video files to any external server.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Where are TikTok OAuth tokens stored?</h3>
+          <p>When using the Neihtonez Studio desktop companion, tokens are stored strictly on the creator's local device and sent only to TikTok's official endpoints (<code>open.tiktokapis.com</code>).</p>
+        </div>
+        <div class="feature-card">
+          <h3>How can I contact the developer?</h3>
+          <p>Reach the Neihtonez Studio creator team via <a href="https://www.tiktok.com/@neihtonez" target="_blank" rel="noopener">@neihtonez on TikTok</a> or open an issue on <a href="https://github.com/zenothien/neihtonez-studio" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.png?v=2" alt="Neihtonez Studio ZT Icon" />
+        <span>&copy; 2026 Neihtonez Studio (ZT) &middot; Official Creator Channel: <a href="https://www.tiktok.com/@neihtonez" target="_blank" rel="noopener">@neihtonez</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Workspace</a>
+        <a href="./studio.html">SRT Checker</a>
+        <a href="./docs.html">API Guide</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./privacy.html">Privacy Policy</a>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      finance: {
+        title: "Profitable Yet Bankrupt (Cash Flow vs Profit)",
+        duration: 42.0,
+        width: 1080,
+        height: 1920,
+        caption: "How can a company record $1M in profit and still go bankrupt next Tuesday? Cash flow timing beats paper profit every single time. #finance #accounting #business #cashflow #neihtonez"
+      },
+      retail: {
+        title: "The Buy-1-Get-1 Pricing Psychology Trap",
+        duration: 38.5,
+        width: 1080,
+        height: 1920,
+        caption: "Why 'Buy 1 Get 1 Free' sells twice as fast as '50% Off' — even when the unit price is identical. Here is the behavioral economics behind the shelf tag. #psychology #marketing #economics #neihtonez"
+      },
+      cma: {
+        title: "GAAP vs IFRS: Inventory Valuation in 45 Seconds",
+        duration: 45.0,
+        width: 1080,
+        height: 1920,
+        caption: "LIFO is allowed under US GAAP but banned under IFRS — and that single rule can flip a company's net income overnight. #cmaexam #accounting #gaap #ifrs #study"
+      }
+    };
+
+    const state = {
+      duration: 42.0,
+      width: 1080,
+      height: 1920,
+      hasCustomVideo: false,
+      fileName: "sample_episode.mp4"
+    };
+
+    const els = {
+      videoInput: document.getElementById("videoFileInput"),
+      video: document.getElementById("previewVideo"),
+      placeholder: document.getElementById("videoPlaceholder"),
+      placeholderTitle: document.getElementById("placeholderTitle"),
+      placeholderMeta: document.getElementById("placeholderMeta"),
+      safeOverlay: document.getElementById("safeOverlay"),
+      toggleSafeZoneBtn: document.getElementById("toggleSafeZoneBtn"),
+      videoSpecBadge: document.getElementById("videoSpecBadge"),
+      creatorHandle: document.getElementById("creatorHandle"),
+      previewHandle: document.getElementById("previewHandle"),
+      previewCaptionText: document.getElementById("previewCaptionText"),
+      postMode: document.getElementById("postMode"),
+      privacyLevel: document.getElementById("privacyLevel"),
+      captionInput: document.getElementById("captionInput"),
+      hashtagSummary: document.getElementById("hashtagSummary"),
+      charCount: document.getElementById("charCount"),
+      allowComment: document.getElementById("allowComment"),
+      allowDuet: document.getElementById("allowDuet"),
+      allowStitch: document.getElementById("allowStitch"),
+      isAigc: document.getElementById("isAigc"),
+      brandOrganic: document.getElementById("brandOrganic"),
+      brandContent: document.getElementById("brandContent"),
+      musicConfirm: document.getElementById("musicConfirm"),
+      checklist: document.getElementById("complianceChecklist"),
+      payloadPreview: document.getElementById("payloadPreview"),
+      copyPayloadBtn: document.getElementById("copyPayloadBtn"),
+      downloadPayloadBtn: document.getElementById("downloadPayloadBtn")
+    };
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === key);
+      });
+      if (!state.hasCustomVideo) {
+        state.duration = p.duration;
+        state.width = p.width;
+        state.height = p.height;
+        els.placeholderTitle.textContent = p.title;
+        els.placeholderMeta.innerHTML = `${p.width} &times; ${p.height} &middot; 9:16 Vertical &middot; ${p.duration.toFixed(1)}s<br />Load any local MP4 above to inspect your own render in real time.`;
+        els.videoSpecBadge.textContent = `Preset: ${p.width}x${p.height} · ${p.duration.toFixed(1)}s · Clean 9:16`;
+      }
+      els.captionInput.value = p.caption;
+      updateWorkspace();
+    }
+
+    function buildPayload() {
+      const mode = els.postMode.value;
+      const endpoint = mode === "DIRECT_POST"
+        ? "POST https://open.tiktokapis.com/v2/post/publish/video/init/"
+        : "POST https://open.tiktokapis.com/v2/post/publish/inbox/video/init/";
+
+      const body = mode === "DIRECT_POST"
+        ? {
+            post_info: {
+              title: els.captionInput.value.trim(),
+              privacy_level: els.privacyLevel.value || "UNSELECTED_REQUIRED",
+              disable_comment: !els.allowComment.checked,
+              disable_duet: !els.allowDuet.checked,
+              disable_stitch: !els.allowStitch.checked,
+              brand_organic_toggle: els.brandOrganic.checked,
+              brand_content_toggle: els.brandContent.checked,
+              is_aigc: els.isAigc.checked
+            },
+            source_info: {
+              source: "FILE_UPLOAD",
+              video_file: state.fileName,
+              resolution: `${state.width}x${state.height}`,
+              duration_sec: Number(state.duration.toFixed(1))
+            }
+          }
+        : {
+            source_info: {
+              source: "FILE_UPLOAD",
+              video_file: state.fileName,
+              resolution: `${state.width}x${state.height}`,
+              duration_sec: Number(state.duration.toFixed(1))
+            }
+          };
+
+      return { endpoint, body };
+    }
+
+    function updateWorkspace() {
+      const caption = els.captionInput.value;
+      const handle = els.creatorHandle.value.trim() || "@neihtonez";
+      const hashtags = caption.match(/#[\w\u00C0-\u024F\u1E00-\u1EFF]+/g) || [];
+      const isVertical = state.height > state.width;
+
+      els.previewHandle.textContent = handle.startsWith("@") ? handle : "@" + handle;
+      els.previewCaptionText.textContent = caption || "Write a caption to preview how it appears inside TikTok's bottom safe zone.";
+      els.hashtagSummary.textContent = `Hashtags detected: ${hashtags.length}`;
+      els.charCount.textContent = `${caption.length} / 2,200 characters`;
+
+      const checks = [
+        {
+          ok: isVertical,
+          label: isVertical ? `Vertical 9:16 framing (${state.width}x${state.height})` : `Non-vertical ratio (${state.width}x${state.height})`
+        },
+        {
+          ok: state.duration > 0 && state.duration <= 60,
+          label: state.duration <= 60 ? `Runtime ${state.duration.toFixed(1)}s (within 60s target)` : `Runtime ${state.duration.toFixed(1)}s (>60s)`
+        },
+        {
+          ok: caption.trim().length > 0 && caption.length <= 2200,
+          label: caption.trim().length > 0 ? "Caption & hashtags ready" : "Caption is empty"
+        },
+        {
+          ok: els.postMode.value === "MEDIA_UPLOAD" || els.privacyLevel.value !== "",
+          label: els.privacyLevel.value ? `Privacy selected: ${els.privacyLevel.value}` : "Select Privacy Level for Direct Post"
+        },
+        {
+          ok: els.musicConfirm.checked,
+          label: els.musicConfirm.checked ? "TikTok Music Usage confirmed" : "Confirm Music Usage before publish"
+        }
+      ];
+
+      els.checklist.innerHTML = checks.map(c =>
+        `<li class="check-item ${c.ok ? "ok" : "warn"}"><span>${c.ok ? "&#10003;" : "&#9888;"}</span><span>${c.label}</span></li>`
+      ).join("");
+
+      const { endpoint, body } = buildPayload();
+      els.payloadPreview.textContent = `${endpoint}\n\n${JSON.stringify(body, null, 2)}`;
+    }
+
+    els.videoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      state.hasCustomVideo = true;
+      state.fileName = file.name;
+      els.video.src = url;
+      els.video.style.display = "block";
+      els.placeholder.style.display = "none";
+      els.video.onloadedmetadata = () => {
+        state.width = els.video.videoWidth || 1080;
+        state.height = els.video.videoHeight || 1920;
+        state.duration = els.video.duration || 0;
+        els.videoSpecBadge.textContent = `${file.name} · ${state.width}x${state.height} · ${state.duration.toFixed(1)}s`;
+        els.video.play().catch(() => {});
+        updateWorkspace();
+      };
+    });
+
+    els.toggleSafeZoneBtn.addEventListener("click", () => {
+      const hidden = els.safeOverlay.classList.toggle("hidden");
+      els.toggleSafeZoneBtn.textContent = hidden ? "Show Overlay" : "Hide Overlay";
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
+    });
+
+    [
+      els.creatorHandle, els.postMode, els.privacyLevel, els.captionInput,
+      els.allowComment, els.allowDuet, els.allowStitch,
+      els.isAigc, els.brandOrganic, els.brandContent, els.musicConfirm
+    ].forEach(el => {
+      el.addEventListener("input", updateWorkspace);
+      el.addEventListener("change", updateWorkspace);
+    });
+
+    els.copyPayloadBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(els.payloadPreview.textContent);
+        els.copyPayloadBtn.textContent = "Copied!";
+        setTimeout(() => { els.copyPayloadBtn.textContent = "Copy JSON"; }, 1600);
+      } catch {
+        els.copyPayloadBtn.textContent = "Select & Copy";
+      }
+    });
+
+    els.downloadPayloadBtn.addEventListener("click", () => {
+      const { body } = buildPayload();
+      const blob = new Blob([JSON.stringify(body, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "neihtonez-studio-publish-plan.json";
+      a.click();
+    });
+
+    loadPreset("finance");
+  </script>
 </body>
 </html>
